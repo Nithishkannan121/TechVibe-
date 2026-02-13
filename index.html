@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechVibe | Premium Digital Store</title>
+    <meta name="description"
+        content="Shop the latest digital items like smartwatches, mobiles, tablets, and chargers with TechVibe. Modern, bold, and secure.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.min.js"></script>
+    <style>
+        :root {
+            --primary: #00f2ff;
+            --primary-dark: #00bcd4;
+            --accent: #7000ff;
+            --bg-dark: #0a0a0c;
+            --bg-card: #16161a;
+            --bg-hover: #1e1e24;
+            --text-main: #ffffff;
+            --text-dim: #a0a0ab;
+            --glass: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --success: #10b981;
+            --danger: #ef4444;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        h1,
+        h2,
+        h3,
+        .logo {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-dark);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--bg-hover);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary);
+        }
+
+        /* Layout */
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 10, 12, 0.8);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--glass-border);
+            padding: 1.25rem 0;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.75rem;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+            letter-spacing: -1px;
+        }
+
+        .search-bar {
+            flex: 0 1 400px;
+            position: relative;
+            margin: 0 2rem;
+        }
+
+        .search-bar input {
+            width: 100%;
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            padding: 0.75rem 1rem 0.75rem 3rem;
+            border-radius: 12px;
+            color: white;
+            transition: var(--transition);
+        }
+
+        .search-bar input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(0, 242, 255, 0.1);
+        }
+
+        .search-bar i {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-dim);
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-main);
+            cursor: pointer;
+            position: relative;
+            padding: 0.5rem;
+            border-radius: 10px;
+            transition: var(--transition);
+        }
+
+        .nav-btn:hover {
+            background: var(--bg-hover);
+            color: var(--primary);
+        }
+
+        .nav-btn .badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--accent);
+            color: white;
+            font-size: 10px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* Main Content */
+        main {
+            padding-top: 100px;
+            min-height: calc(100vh - 80px);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 4rem 0;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            font-size: 4.5rem;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(to right, #fff, #a0a0ab);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-content p {
+            color: var(--text-dim);
+            font-size: 1.25rem;
+            margin-bottom: 2.5rem;
+            max-width: 500px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem 2rem;
+            border-radius: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            border: none;
+            transform: translateY(0);
+        }
+
+        .btn:active {
+            transform: translateY(2px);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--bg-dark);
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 0 30px rgba(0, 242, 255, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--glass-border);
+            color: white;
+        }
+
+        .btn-outline:hover {
+            background: var(--glass);
+            border-color: white;
+        }
+
+        .hero-image {
+            position: relative;
+        }
+
+        .hero-image img {
+            width: 100%;
+            border-radius: 30px;
+            box-shadow: 0 0 100px rgba(112, 0, 255, 0.2);
+        }
+
+        /* Product Grid */
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .product-card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 1.25rem;
+            border: 1px solid var(--glass-border);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 1.25rem;
+        }
+
+        .product-info h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-category {
+            color: var(--text-dim);
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .product-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+        }
+
+        .price {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .add-cart-btn {
+            background: var(--bg-hover);
+            color: white;
+            padding: 0.75rem;
+            border-radius: 12px;
+            cursor: pointer;
+            border: 1px solid var(--glass-border);
+            transition: var(--transition);
+        }
+
+        .add-cart-btn:hover {
+            background: var(--primary);
+            color: var(--bg-dark);
+        }
+
+        .wishlist-toggle {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .wishlist-toggle.active {
+            color: var(--danger);
+        }
+
+        /* Cart & Drawers */
+        .drawer {
+            position: fixed;
+            top: 0;
+            right: -450px;
+            width: 450px;
+            height: 100vh;
+            background: var(--bg-dark);
+            border-left: 1px solid var(--glass-border);
+            z-index: 2000;
+            transition: var(--transition);
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .drawer.open {
+            right: 0;
+            box-shadow: -20px 0 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .drawer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .cart-item img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .quantity-btn {
+            background: var(--bg-hover);
+            border: none;
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        /* Checkout Overlay */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            z-index: 1500;
+            display: flex;
+            visibility: hidden;
+            opacity: 0;
+            transition: var(--transition);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .overlay.active {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .checkout-modal {
+            background: var(--bg-card);
+            border-radius: 24px;
+            width: 100%;
+            max-width: 500px;
+            padding: 3rem;
+            text-align: center;
+        }
+
+        .upi-qr-placeholder {
+            width: 250px;
+            height: 250px;
+            margin: 2rem auto;
+            background: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        /* Pages */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Admin Styles */
+        .admin-form {
+            background: var(--bg-card);
+            padding: 2rem;
+            border-radius: 20px;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-dim);
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            background: var(--bg-hover);
+            border: 1px solid var(--glass-border);
+            padding: 0.75rem;
+            border-radius: 10px;
+            color: white;
+        }
+
+        /* Notifications */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--primary);
+            color: var(--bg-dark);
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            font-weight: 700;
+            transform: translateY(150%);
+            transition: transform 0.3s ease;
+            z-index: 3000;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .toast.active {
+            transform: translateY(0);
+        }
+
+        /* Detail Page */
+        .detail-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            padding: 4rem 0;
+        }
+
+        .detail-image img {
+            width: 100%;
+            border-radius: 24px;
+            border: 1px solid var(--glass-border);
+        }
+
+        .review-section {
+            margin-top: 3rem;
+            border-top: 1px solid var(--glass-border);
+            padding-top: 2rem;
+        }
+
+        .review-card {
+            background: var(--bg-hover);
+            padding: 1.5rem;
+            border-radius: 16px;
+            margin-bottom: 1rem;
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Order Tracking */
+        .order-card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid var(--glass-border);
+            margin-bottom: 2rem;
+        }
+
+        .order-status {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .status-badge {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 700;
+        }
+
+        .order-items-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .order-item-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+
+            .hero,
+            .detail-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-content h1 {
+                font-size: 3rem;
+            }
+
+            .hero-content p {
+                margin: 0 auto 2.5rem;
+            }
+
+            .drawer {
+                width: 100%;
+                right: -100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="container nav">
+            <a href="#" class="logo" onclick="navigateTo('home')">TECHVIBE</a>
+            <div class="search-bar">
+                <i data-lucide="search"></i>
+                <input type="text" placeholder="Search devices, accessories..." oninput="handleSearch(this.value)">
+            </div>
+            <div class="nav-actions">
+                <button class="nav-btn" onclick="navigateTo('wishlist')">
+                    <i data-lucide="heart"></i>
+                    <span class="badge" id="wishlist-count">0</span>
+                </button>
+                <button class="nav-btn" onclick="toggleCart()">
+                    <i data-lucide="shopping-cart"></i>
+                    <span class="badge" id="cart-count">0</span>
+                </button>
+                <button class="nav-btn" onclick="navigateTo('tracking')" title="Orders">
+                    <i data-lucide="package"></i>
+                </button>
+                <button class="nav-btn" onclick="navigateTo('profile')" title="Profile">
+                    <i data-lucide="user"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Home Page -->
+        <section id="page-home" class="page active">
+            <div class="container">
+                <div class="hero">
+                    <div class="hero-content">
+                        <h1>Experience Mobile Excellence</h1>
+                        <p>Discover the next level of smartphone technology with our flagship Phone 15 Zero and
+                            high-performance accessories.</p>
+                        <div style="display: flex; gap: 1rem;">
+                            <button class="btn btn-primary" onclick="scrollToProducts()">Shop Now</button>
+                            <button class="btn btn-outline">Specs</button>
+                        </div>
+                    </div>
+                    <div class="hero-image">
+                        <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&q=80&w=1000"
+                            alt="Flagship Smartphone">
+                    </div>
+                </div>
+
+                <div class="section-title" id="product-section">
+                    <h2>Featured Products</h2>
+                    <div class="filters" style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                        <button class="btn btn-outline" style="padding: 0.5rem 1rem;"
+                            onclick="filterProducts('All')">All</button>
+                        <button class="btn btn-outline" style="padding: 0.5rem 1rem;"
+                            onclick="filterProducts('Watch')">Watches</button>
+                        <button class="btn btn-outline" style="padding: 0.5rem 1rem;"
+                            onclick="filterProducts('Mobile')">Mobiles</button>
+                        <button class="btn btn-outline" style="padding: 0.5rem 1rem;"
+                            onclick="filterProducts('Tablet')">Tablets</button>
+                        <button class="btn btn-outline" style="padding: 0.5rem 1rem;"
+                            onclick="filterProducts('Charger')">Chargers</button>
+                    </div>
+                </div>
+                <div class="product-grid" id="main-product-grid">
+                    <!-- Products injected here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Wishlist Page -->
+        <section id="page-wishlist" class="page">
+            <div class="container">
+                <div class="section-title">
+                    <h2>My Wishlist</h2>
+                </div>
+                <div class="product-grid" id="wishlist-grid">
+                    <!-- Wishlist items injected here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Product Detail Page -->
+        <section id="page-detail" class="page">
+            <div class="container" id="detail-content">
+                <!-- Detail content injected here -->
+            </div>
+        </section>
+
+        <!-- Order Tracking Page -->
+        <section id="page-tracking" class="page">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Order History & Tracking</h2>
+                </div>
+                <div id="orders-container">
+                    <!-- Orders injected here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Admin Page -->
+        <section id="page-admin" class="page">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Inventory Management</h2>
+                    <button class="btn btn-outline" onclick="navigateTo('home')">Back to Shop</button>
+                </div>
+                <div class="admin-form">
+                    <h3>Add New Item</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.5rem;">
+                        <div class="form-group">
+                            <label>Product Name</label>
+                            <input type="text" id="admin-name" placeholder="e.g. Ultra Watch SE">
+                        </div>
+                        <div class="form-group">
+                            <label>Category</label>
+                            <select id="admin-category">
+                                <option value="Watch">Watch</option>
+                                <option value="Mobile">Mobile</option>
+                                <option value="Tablet">Tablet</option>
+                                <option value="Charger">Charger</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Price (₹)</label>
+                            <input type="number" id="admin-price" placeholder="4999">
+                        </div>
+                        <div class="form-group">
+                            <label>Image URL</label>
+                            <input type="text" id="admin-image" placeholder="Unsplash URL">
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" onclick="adminAddProduct()">Add to Catalog</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Profile/Auth Page -->
+        <section id="page-profile" class="page">
+            <div class="container" style="max-width: 600px; padding: 4rem 0;">
+                <div class="admin-form">
+                    <h2 style="margin-bottom: 2rem; text-align: center;">Welcome to TechVibe</h2>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" placeholder="name@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" placeholder="••••••••">
+                    </div>
+                    <button class="btn btn-primary" style="width: 100%; justify-content: center;">Sign In / Sign
+                        Up</button>
+                    <p style="text-align: center; color: var(--text-dim); margin-top: 1.5rem; font-size: 0.875rem;">
+                        This is a simulated authentication experience.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Cart Drawer -->
+    <div class="drawer" id="cart-drawer">
+        <div class="drawer-header">
+            <h3>Your Cart</h3>
+            <button class="nav-btn" onclick="toggleCart()"><i data-lucide="x"></i></button>
+        </div>
+        <div class="cart-items" id="cart-items-container">
+            <!-- Cart items injected here -->
+        </div>
+        <div style="padding-top: 2rem; border-top: 1px solid var(--glass-border);">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 1.5rem;">
+                <span>Total Amount</span>
+                <span class="price" id="cart-total">₹0</span>
+            </div>
+            <button class="btn btn-primary" style="width: 100%; justify-content: center;" onclick="showCheckout()">
+                Proceed to Checkout
+            </button>
+        </div>
+    </div>
+
+    <!-- Checkout Overlay -->
+    <div class="overlay" id="checkout-overlay">
+        <div class="checkout-modal">
+            <h2 style="margin-bottom: 1rem;">Complete Payment</h2>
+            <p style="color: var(--text-dim);">Scan the QR code to pay using UPI or GPay</p>
+            <div class="upi-qr-placeholder">
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=techvibe@bank&pn=TechVibe&am=1&cu=INR"
+                    alt="UPI QR">
+            </div>
+            <div style="background: var(--bg-hover); padding: 1rem; border-radius: 12px; margin-bottom: 2rem;">
+                <p style="font-size: 0.875rem; color: var(--text-dim);">Transaction ID: <span
+                        id="trans-id">TXN88273645</span></p>
+            </div>
+            <div style="display: flex; gap: 1rem;">
+                <button class="btn btn-outline" style="flex: 1; justify-content: center;"
+                    onclick="hideCheckout()">Cancel</button>
+                <button class="btn btn-primary" style="flex: 1; justify-content: center;"
+                    onclick="confirmPayment()">Finish Payment</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast">Item added to cart!</div>
+
+    <script>
+        // Initial Products Data
+        const defaultProducts = [
+            { id: 2, name: "Phone 15 Zero", category: "Mobile", price: 79999, image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&q=80&w=400", rating: 4.9 },
+            { id: 3, name: "Tab G9 Ultra", category: "Tablet", price: 45999, image: "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&q=80&w=400", rating: 4.7 },
+            { id: 4, name: "65W Nitro Charger", category: "Charger", price: 2499, image: "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&q=80&w=400", rating: 4.6 },
+            { id: 5, name: "Sport Band 2", category: "Watch", price: 3499, image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&q=80&w=400", rating: 4.5 }
+        ];
+
+        // State Management
+        let products = JSON.parse(localStorage.getItem('products')) || defaultProducts;
+
+        // Force update if products array length changed or specific deleted items exist
+        if (products.some(p => p.id === 1 || p.id === 6)) {
+            products = defaultProducts;
+            localStorage.setItem('products', JSON.stringify(products));
+        }
+
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        let wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+        let orders = JSON.parse(localStorage.getItem('orders')) || [];
+        let reviews = JSON.parse(localStorage.getItem('reviews')) || [
+            { productId: 1, user: "Rahul S.", rating: 5, comment: "Amazing build quality!", date: "2024-05-10" },
+            { productId: 1, user: "Priya M.", rating: 4, comment: "Battery life is good, but software needs polish.", date: "2024-05-12" }
+        ];
+
+        // Save State
+        function saveState() {
+            localStorage.setItem('products', JSON.stringify(products));
+            localStorage.setItem('cart', JSON.stringify(cart));
+            localStorage.setItem('wishlist', JSON.stringify(wishlist));
+            localStorage.setItem('orders', JSON.stringify(orders));
+            localStorage.setItem('reviews', JSON.stringify(reviews));
+            updateCounts();
+        }
+
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Navigation
+        function navigateTo(pageId, param = null) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(`page-${pageId}`).classList.add('active');
+            window.scrollTo(0, 0);
+            if (pageId === 'wishlist') renderWishlist();
+            if (pageId === 'home') renderProducts(products);
+            if (pageId === 'detail' && param) renderDetail(param);
+            if (pageId === 'tracking') renderTracking();
+        }
+
+        function scrollToProducts() {
+            document.getElementById('product-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Render Products
+        function renderProducts(items) {
+            const grid = document.getElementById('main-product-grid');
+            grid.innerHTML = items.map(p => `
+                <div class="product-card" onclick="navigateTo('detail', ${p.id})">
+                    <button class="wishlist-toggle ${wishlist.includes(p.id) ? 'active' : ''}" onclick="event.stopPropagation(); toggleWishlist(${p.id})">
+                        <i data-lucide="heart" style="fill: ${wishlist.includes(p.id) ? 'currentColor' : 'none'}"></i>
+                    </button>
+                    <img src="${p.image}" alt="${p.name}" class="product-img">
+                    <div class="product-info">
+                        <span class="product-category">${p.category}</span>
+                        <h3>${p.name}</h3>
+                        <div class="product-bottom">
+                            <span class="price">₹${p.price.toLocaleString()}</span>
+                            <button class="add-cart-btn" onclick="event.stopPropagation(); addToCart(${p.id})">
+                                <i data-lucide="plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        // Search Logic
+        function handleSearch(query) {
+            const filtered = products.filter(p =>
+                p.name.toLowerCase().includes(query.toLowerCase()) ||
+                p.category.toLowerCase().includes(query.toLowerCase())
+            );
+            renderProducts(filtered);
+        }
+
+        // Cart Logic
+        function toggleCart() {
+            document.getElementById('cart-drawer').classList.toggle('open');
+            renderCart();
+        }
+
+        function addToCart(id) {
+            const item = products.find(p => p.id === id);
+            const inCart = cart.find(c => c.id === id);
+            if (inCart) {
+                inCart.quantity++;
+            } else {
+                cart.push({ ...item, quantity: 1 });
+            }
+            saveState();
+            showToast(`Added ${item.name} to cart!`);
+            renderCart();
+        }
+
+        function updateCartQuantity(id, delta) {
+            const item = cart.find(c => c.id === id);
+            if (item) {
+                item.quantity += delta;
+                if (item.quantity <= 0) {
+                    cart = cart.filter(c => c.id !== id);
+                }
+                saveState();
+                renderCart();
+            }
+        }
+
+        function renderCart() {
+            const container = document.getElementById('cart-items-container');
+            const totalEl = document.getElementById('cart-total');
+
+            if (cart.length === 0) {
+                container.innerHTML = '<div style="text-align: center; margin-top: 4rem; color: var(--text-dim);"><i data-lucide="shopping-bag" style="width: 48px; height: 48px; margin-bottom: 1rem;"></i><p>Your cart is empty</p></div>';
+            } else {
+                container.innerHTML = cart.map(item => `
+                    <div class="cart-item">
+                        <img src="${item.image}" alt="${item.name}">
+                        <div class="cart-item-info">
+                            <h4>${item.name}</h4>
+                            <span class="price" style="font-size: 1rem;">₹${item.price.toLocaleString()}</span>
+                            <div class="quantity-control">
+                                <button class="quantity-btn" onclick="updateCartQuantity(${item.id}, -1)">-</button>
+                                <span>${item.quantity}</span>
+                                <button class="quantity-btn" onclick="updateCartQuantity(${item.id}, 1)">+</button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            totalEl.innerText = `₹${total.toLocaleString()}`;
+            lucide.createIcons();
+        }
+
+        // Wishlist Logic
+        function toggleWishlist(id) {
+            if (wishlist.includes(id)) {
+                wishlist = wishlist.filter(wid => wid !== id);
+            } else {
+                wishlist.push(id);
+                showToast("Added to wishlist!");
+            }
+            saveState();
+            renderProducts(products); // Refresh home grid
+            if (document.getElementById('page-wishlist').classList.contains('active')) renderWishlist();
+        }
+
+        function renderWishlist() {
+            const grid = document.getElementById('wishlist-grid');
+            const items = products.filter(p => wishlist.includes(p.id));
+
+            if (items.length === 0) {
+                grid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 4rem; color: var(--text-dim);">No items in wishlist yet.</div>';
+            } else {
+                grid.innerHTML = items.map(p => `
+                    <div class="product-card">
+                        <button class="wishlist-toggle active" onclick="toggleWishlist(${p.id})">
+                            <i data-lucide="heart" style="fill: currentColor"></i>
+                        </button>
+                        <img src="${p.image}" alt="${p.name}" class="product-img">
+                        <div class="product-info">
+                            <span class="product-category">${p.category}</span>
+                            <h3>${p.name}</h3>
+                            <div class="product-bottom">
+                                <span class="price">₹${p.price.toLocaleString()}</span>
+                                <button class="add-cart-btn" onclick="addToCart(${p.id})">
+                                    <i data-lucide="plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            lucide.createIcons();
+        }
+
+        // Admin Actions
+        function adminAddProduct() {
+            const name = document.getElementById('admin-name').value;
+            const category = document.getElementById('admin-category').value;
+            const price = parseFloat(document.getElementById('admin-price').value);
+            const image = document.getElementById('admin-image').value || "https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&q=80&w=400";
+
+            if (name && price) {
+                const newProduct = {
+                    id: Date.now(),
+                    name,
+                    category,
+                    price,
+                    image,
+                    rating: 5.0
+                };
+                products.unshift(newProduct);
+                saveState();
+                showToast("New product added to catalog!");
+
+                // Reset form
+                document.getElementById('admin-name').value = '';
+                document.getElementById('admin-price').value = '';
+
+                navigateTo('home');
+            }
+        }
+
+        // UI Utilities
+        function updateCounts() {
+            document.getElementById('cart-count').innerText = cart.reduce((s, i) => s + i.quantity, 0);
+            document.getElementById('wishlist-count').innerText = wishlist.length;
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.innerText = msg;
+            toast.classList.add('active');
+            setTimeout(() => toast.classList.remove('active'), 3000);
+        }
+
+        function showCheckout() {
+            if (cart.length === 0) return showToast("Cart is empty!");
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            // Dynamic QR link for demo
+            const qrImg = document.querySelector('.upi-qr-placeholder img');
+            qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=techvibe@bank&pn=TechVibe&am=${total}&cu=INR`;
+
+            document.getElementById('trans-id').innerText = 'TXN' + Math.random().toString(36).substr(2, 9).toUpperCase();
+            document.getElementById('checkout-overlay').classList.add('active');
+            document.getElementById('cart-drawer').classList.remove('open');
+        }
+
+        function hideCheckout() {
+            document.getElementById('checkout-overlay').classList.remove('active');
+        }
+
+        function filterProducts(category) {
+            if (category === 'All') {
+                renderProducts(products);
+            } else {
+                const filtered = products.filter(p => p.category === category);
+                renderProducts(filtered);
+            }
+        }
+
+        function addReview(productId) {
+            const user = "Guest User";
+            const rating = parseInt(document.getElementById('review-rating').value);
+            const comment = document.getElementById('review-comment').value;
+
+            if (!comment) return showToast("Please enter a comment");
+
+            const newReview = {
+                productId,
+                user,
+                rating,
+                comment,
+                date: new Date().toISOString().split('T')[0]
+            };
+
+            reviews.unshift(newReview);
+            saveState();
+            renderDetail(productId);
+            showToast("Review submitted!");
+        }
+
+        function confirmPayment() {
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const newOrder = {
+                id: document.getElementById('trans-id').innerText,
+                date: new Date().toLocaleDateString(),
+                status: 'Processing',
+                total: total,
+                items: [...cart]
+            };
+            orders.unshift(newOrder);
+            showToast("Payment Successful! Order tracking started.");
+            cart = [];
+            saveState();
+            hideCheckout();
+            navigateTo('tracking');
+        }
+
+        function renderDetail(id) {
+            const product = products.find(p => p.id === id);
+            const productReviews = reviews.filter(r => r.productId === id);
+            const container = document.getElementById('detail-content');
+
+            container.innerHTML = `
+                <div class="detail-container">
+                    <div class="detail-image">
+                        <img src="${product.image}" alt="${product.name}">
+                    </div>
+                    <div class="detail-info">
+                        <button class="btn btn-outline" style="margin-bottom: 2rem;" onclick="navigateTo('home')">
+                            <i data-lucide="arrow-left"></i> Back to Shop
+                        </button>
+                        <span class="product-category">${product.category}</span>
+                        <h1 style="font-size: 3rem; margin-bottom: 1rem;">${product.name}</h1>
+                        <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem;">
+                            <span style="color: #fbbf24; display: flex; align-items: center; gap: 0.25rem;">
+                                <i data-lucide="star" style="fill: #fbbf24; width: 18px;"></i> ${product.rating}
+                            </span>
+                            <span style="color: var(--text-dim)">( ${productReviews.length} Reviews )</span>
+                        </div>
+                        <p style="font-size: 1.125rem; color: var(--text-dim); margin-bottom: 2.5rem;">
+                            Experience the pinnacle of digital craftsmanship with the ${product.name}. 
+                            Designed for performance and built to last, it's the perfect addition to your tech arsenal.
+                        </p>
+                        <div style="display: flex; align-items: center; gap: 2rem; margin-bottom: 3rem;">
+                            <span class="price" style="font-size: 2.5rem;">₹${product.price.toLocaleString()}</span>
+                            <button class="btn btn-primary" onclick="addToCart(${product.id})">
+                                <i data-lucide="shopping-cart"></i> Add to Cart
+                            </button>
+                        </div>
+                        
+                        <div class="review-section">
+                            <h3>User Reviews</h3>
+                            
+                            <div class="admin-form" style="margin-top: 2rem;">
+                                <h4>Write a Review</h4>
+                                <div style="display: flex; gap: 1rem; margin: 1rem 0;">
+                                    <select id="review-rating" style="width: auto;">
+                                        <option value="5">5 Stars</option>
+                                        <option value="4">4 Stars</option>
+                                        <option value="3">3 Stars</option>
+                                        <option value="2">2 Stars</option>
+                                        <option value="1">1 Star</option>
+                                    </select>
+                                    <input type="text" id="review-comment" placeholder="What did you think of the product?">
+                                    <button class="btn btn-primary" onclick="addReview(${product.id})">Post</button>
+                                </div>
+                            </div>
+
+                            <div style="margin-top: 2.5rem;">
+                                ${productReviews.length ? productReviews.map(r => `
+                                    <div class="review-card">
+                                        <div class="review-header">
+                                            <strong>${r.user}</strong>
+                                            <span style="color: var(--text-dim); font-size: 0.875rem;">${r.date}</span>
+                                        </div>
+                                        <div style="color: #fbbf24; margin-bottom: 0.5rem;">
+                                            ${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}
+                                        </div>
+                                        <p>${r.comment}</p>
+                                    </div>
+                                `).join('') : '<p style="color: var(--text-dim);">No reviews yet. Be the first!</p>'}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            lucide.createIcons();
+        }
+
+        function renderTracking() {
+            const container = document.getElementById('orders-container');
+            if (orders.length === 0) {
+                container.innerHTML = '<div style="text-align: center; padding: 4rem; color: var(--text-dim);">You have no orders yet.</div>';
+                return;
+            }
+
+            container.innerHTML = orders.map(order => `
+                <div class="order-card">
+                    <div class="order-status">
+                        <div>
+                            <p style="color: var(--text-dim); font-size: 0.875rem;">Order ID</p>
+                            <h4 style="font-family: monospace;">${order.id}</h4>
+                        </div>
+                        <div style="text-align: right;">
+                            <span class="status-badge">${order.status}</span>
+                            <p style="color: var(--text-dim); font-size: 0.875rem; margin-top: 0.5rem;">Expected: 2-3 Days</p>
+                        </div>
+                    </div>
+                    <div class="order-items-list">
+                        ${order.items.map(item => `
+                            <div class="order-item-row">
+                                <div style="display: flex; gap: 1rem; align-items: center;">
+                                    <img src="${item.image}" style="width: 50px; height: 50px; border-radius: 8px; object-fit: cover;">
+                                    <div>
+                                        <strong>${item.name}</strong>
+                                        <p style="color: var(--text-dim); font-size: 0.875rem;">Qty: ${item.quantity}</p>
+                                    </div>
+                                </div>
+                                <span style="font-weight: 700;">₹${(item.price * item.quantity).toLocaleString()}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div style="margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center;">
+                        <span style="color: var(--text-dim);">Order Total</span>
+                        <span class="price">₹${order.total.toLocaleString()}</span>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        // Initialize
+        renderProducts(products);
+        updateCounts();
+
+    </script>
+</body>
+
+</html>
